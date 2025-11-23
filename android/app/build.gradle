@@ -105,7 +105,20 @@ android {
             proguardFiles getDefaultProguardFile("proguard-android.txt"), "proguard-rules.pro"
         }
     }
+    repositories {
+        google()
+        mavenCentral()
+    }
 }
+
+// Tarea para copiar la base de datos a los assets del APK
+task copyDatabaseFile(type: Copy) {
+    from 'src/main/assets'
+    into 'build/intermediates/assets/debug'
+    include 'beybladeX.sqlite'
+}
+
+preBuild.dependsOn copyDatabaseFile
 
 dependencies {
     // The version of react-native is set by the React Native Gradle Plugin
@@ -116,4 +129,6 @@ dependencies {
     } else {
         implementation jscFlavor
     }
+
+    implementation project(':react-native-sqlite-storage')
 }
